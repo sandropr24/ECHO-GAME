@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/listener_surface.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/charcoal = Color(0.018, 0.023, 0.027, 1)
+shader_parameter/bruised_oxide = Color(0.052, 0.032, 0.035, 1)
+shader_parameter/pale_scar = Color(0.075, 0.061, 0.056, 1)
+shader_parameter/fiber_scale = 18.0

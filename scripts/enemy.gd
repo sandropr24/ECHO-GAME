@@ -21,6 +21,7 @@ const SEARCH_OFFSETS: Array[Vector3] = [
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var noise_events: Node = get_node("../NoiseEvents")
 @onready var capture_area: Area3D = $CaptureArea
+@onready var visual: Node3D = $Visual
 
 var state: State = State.PATROL
 var patrol_points: Array[Node3D] = []
@@ -61,6 +62,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_state(delta)
 	_move_along_path(delta)
+	_update_visuals(delta)
 
 
 func _on_noise_emitted(origin: Vector3, radius: float, source: Node3D, kind: StringName) -> void:
@@ -145,6 +147,24 @@ func _move_along_path(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, direction.x * speed, 7.0 * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, 7.0 * delta)
 	move_and_slide()
+
+
+func _update_visuals(delta: float) -> void:
+	var horizontal_velocity := Vector2(velocity.x, velocity.z)
+	if horizontal_velocity.length_squared() > 0.04:
+		var target_yaw := atan2(-horizontal_velocity.x, -horizontal_velocity.y)
+		visual.rotation.y = lerp_angle(visual.rotation.y, target_yaw, minf(delta * 5.0, 1.0))
+
+	var animation_name: StringName = &"idle"
+	var is_moving := horizontal_velocity.length_squared() > 0.04
+	if state == State.PATROL and is_moving:
+		animation_name = &"patrol"
+	elif state == State.INVESTIGATE or state == State.SEARCH:
+		animation_name = &"investigate"
+	elif state == State.CHASE and is_moving:
+		animation_name = &"chase"
+	if visual.has_method("set_motion_state"):
+		visual.call("set_motion_state", animation_name, horizontal_velocity.length())
 
 
 func _enter_patrol() -> void:

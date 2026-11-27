@@ -8,6 +8,7 @@ signal cooldown_changed(remaining: float, duration: float)
 signal pulse_started
 
 @onready var shell: MeshInstance3D = $Shell
+@onready var shell_material: ShaderMaterial = shell.get_surface_override_material(0) as ShaderMaterial
 
 var active := false
 var pulse_radius := 0.0
@@ -23,6 +24,7 @@ func _ready() -> void:
 	reveal_material.shader = load("res://shaders/echo_reveal.gdshader")
 	reveal_material.set_shader_parameter("pulse_radius", 0.0)
 	reveal_material.set_shader_parameter("reveal_strength", 0.0)
+	reveal_material.set_shader_parameter("reveal_width", 3.2)
 
 	for path in [
 		"res://materials/concrete.tres",
@@ -35,12 +37,19 @@ func _ready() -> void:
 		"res://materials/hazard_yellow.tres",
 		"res://materials/lamp_diffuser.tres",
 		"res://materials/warning_lens.tres",
-		"res://materials/listener_dark.tres"
+		"res://materials/listener_dark.tres",
+		"res://materials/listener_skin.tres"
 	]:
 		var material := load(path) as Material
 		if material:
 			base_materials.append(material)
 			material.next_pass = reveal_material
+
+
+func _exit_tree() -> void:
+	for material in base_materials:
+		if material.next_pass == reveal_material:
+			material.next_pass = null
 
 
 func activate(origin: Vector3) -> bool:
@@ -56,6 +65,9 @@ func activate(origin: Vector3) -> bool:
 	reveal_material.set_shader_parameter("pulse_origin", origin)
 	reveal_material.set_shader_parameter("pulse_radius", pulse_radius)
 	reveal_material.set_shader_parameter("reveal_strength", 1.0)
+	shell_material.set_shader_parameter("pulse_origin", origin)
+	shell_material.set_shader_parameter("pulse_radius", pulse_radius)
+	shell_material.set_shader_parameter("pulse_strength", 1.0)
 	cooldown_changed.emit(cooldown_remaining, cooldown_duration)
 	pulse_started.emit()
 	return true
@@ -73,6 +85,7 @@ func _process(delta: float) -> void:
 		pulse_radius = move_toward(pulse_radius, MAX_RADIUS, EXPANSION_SPEED * delta)
 		shell.scale = Vector3.ONE * pulse_radius
 		reveal_material.set_shader_parameter("pulse_radius", pulse_radius)
+		shell_material.set_shader_parameter("pulse_radius", pulse_radius)
 
 		var fade := clampf((MAX_RADIUS - pulse_radius) / 4.0, 0.0, 1.0)
 		reveal_material.set_shader_parameter("reveal_strength", fade)
@@ -81,3 +94,4 @@ func _process(delta: float) -> void:
 			active = false
 			shell.visible = false
 			reveal_material.set_shader_parameter("reveal_strength", 0.0)
+			shell_material.set_shader_parameter("pulse_strength", 0.0)

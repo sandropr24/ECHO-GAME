@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Material" path="res://materials/concrete_grime.tres" id="1_concrete"]
 [ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
@@ -17,12 +17,15 @@
 [ext_resource type="PackedScene" path="res://scenes/floor_safety.tscn" id="15_safety"]
 [ext_resource type="PackedScene" path="res://scenes/sector_sign.tscn" id="16_sign"]
 [ext_resource type="Script" path="res://scripts/industrial_door.gd" id="17_door_script"]
+[ext_resource type="PackedScene" path="res://scenes/wall_section.tscn" id="18_wall_section"]
+[ext_resource type="PackedScene" path="res://scenes/maintenance_room.tscn" id="19_maintenance"]
+[ext_resource type="PackedScene" path="res://scenes/control_room.tscn" id="20_control"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(8, 0.12, 44)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(8.4, 0.16, 44.4)
+size = Vector3(8, 0.12, 44)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wall"]
 size = Vector3(0.18, 4.2, 44)
@@ -39,6 +42,9 @@ size = Vector3(8.42, 4.32, 0.24)
 [sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
 size = Vector3(8, 0.15, 44)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ceiling"]
+size = Vector3(8, 0.15, 44)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_pipe"]
 top_radius = 0.14
 bottom_radius = 0.14
@@ -50,9 +56,46 @@ size = Vector3(1, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(2.6, 3.5, 0.14)
 
+[sub_resource type="BoxMesh" id="BoxMesh_access"]
+size = Vector3(1.2, 0.12, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_access"]
+size = Vector3(1.25, 0.12, 2.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_access_floor"]
+size = Vector3(1.25, 0.12, 2.25)
+
 [sub_resource type="NavigationMesh" id="NavigationMesh_industrial"]
-vertices = PackedVector3Array(-3.55, 0, 17.55, 3.55, 0, 17.55, 3.55, 0, -6.55, -3.55, 0, -6.55, -3.55, 0, -7.45, 3.55, 0, -7.45, 3.55, 0, -18.55, -3.55, 0, -18.55, -3.55, 0, -19.45, 3.55, 0, -19.45, 3.55, 0, -25.55, -3.55, 0, -25.55)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)])
+vertices = PackedVector3Array(
+	-3.55, 0, 17.55, 3.55, 0, 17.55, 3.55, 0, 3.5, -3.55, 0, 3.5,
+	-3.55, 0, 3.5, 3.55, 0, 3.5, 3.55, 0, 1.5, -3.55, 0, 1.5,
+	-3.55, 0, 1.5, 3.55, 0, 1.5, 3.55, 0, -1.5, -3.55, 0, -1.5,
+	-3.55, 0, -1.5, 3.55, 0, -1.5, 3.55, 0, -3.5, -3.55, 0, -3.5,
+	-3.55, 0, -3.5, 3.55, 0, -3.5, 3.55, 0, -6.55, -3.55, 0, -6.55,
+	4.55, 0, 4.5, 11.45, 0, 4.5, 11.45, 0, -4.5, 4.55, 0, -4.5,
+	3.55, 0, 3.5, 4.55, 0, 3.5, 4.55, 0, 1.5, 3.55, 0, 1.5,
+	3.55, 0, -1.5, 4.55, 0, -1.5, 4.55, 0, -3.5, 3.55, 0, -3.5,
+	-3.55, 0, -7.45, 3.55, 0, -7.45, 3.55, 0, -9, -3.55, 0, -9,
+	-3.55, 0, -9, 3.55, 0, -9, 3.55, 0, -11, -3.55, 0, -11,
+	-3.55, 0, -11, 3.55, 0, -11, 3.55, 0, -15, -3.55, 0, -15,
+	-3.55, 0, -15, 3.55, 0, -15, 3.55, 0, -17, -3.55, 0, -17,
+	-3.55, 0, -17, 3.55, 0, -17, 3.55, 0, -18.55, -3.55, 0, -18.55,
+	-11.45, 0, -8.5, -4.55, 0, -8.5, -4.55, 0, -17.5, -11.45, 0, -17.5,
+	-4.55, 0, -9, -3.55, 0, -9, -3.55, 0, -11, -4.55, 0, -11,
+	-4.55, 0, -15, -3.55, 0, -15, -3.55, 0, -17, -4.55, 0, -17,
+	-3.55, 0, -19.45, 3.55, 0, -19.45, 3.55, 0, -25.55, -3.55, 0, -25.55
+)
+polygons = Array[PackedInt32Array]([
+	PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7),
+	PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15),
+	PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23),
+	PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31),
+	PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39),
+	PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47),
+	PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55),
+	PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63),
+	PackedInt32Array(64, 65, 66, 67)
+])
 agent_height = 1.8
 agent_radius = 0.2
 agent_max_climb = 0.2
@@ -69,25 +112,35 @@ surface_material_override/0 = ExtResource("1_concrete")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("BoxShape3D_floor")
 
-[node name="LeftWall" type="StaticBody3D" parent="."]
+[node name="LeftWall" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.09, 2.1, -4)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
-mesh = SubResource("BoxMesh_wall")
-surface_material_override/0 = ExtResource("2_metal")
+[node name="UpperRun" parent="LeftWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, 8.5)
+section_size = Vector3(0.18, 4.2, 27)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
-shape = SubResource("BoxShape3D_wall")
+[node name="CenterRun" parent="LeftWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, -9)
+section_size = Vector3(0.18, 4.2, 4)
 
-[node name="RightWall" type="StaticBody3D" parent="."]
+[node name="LowerRun" parent="LeftWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, -17.5)
+section_size = Vector3(0.18, 4.2, 9)
+
+[node name="RightWall" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09, 2.1, -4)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
-mesh = SubResource("BoxMesh_wall")
-surface_material_override/0 = ExtResource("2_metal")
+[node name="UpperRun" parent="RightWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, 14.75)
+section_size = Vector3(0.18, 4.2, 14.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
-shape = SubResource("BoxShape3D_wall")
+[node name="CenterRun" parent="RightWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, 4)
+section_size = Vector3(0.18, 4.2, 3)
+
+[node name="LowerRun" parent="RightWall" instance=ExtResource("18_wall_section")]
+position = Vector3(0, 0, -10.75)
+section_size = Vector3(0.18, 4.2, 22.5)
 
 [node name="Ceiling" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -4)
@@ -95,6 +148,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -4)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling"]
 mesh = SubResource("BoxMesh_ceiling")
 surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("BoxShape3D_ceiling")
 
 [node name="SpawnEndWall" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.13, 18.02)
@@ -133,6 +189,94 @@ surface_material_override/0 = ExtResource("2_metal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FarEndWall"]
 shape = SubResource("BoxShape3D_end_wall")
+
+[node name="MaintenanceRoom" parent="." instance=ExtResource("19_maintenance")]
+position = Vector3(8.5, 0, 0)
+
+[node name="ControlRoom" parent="." instance=ExtResource("20_control")]
+position = Vector3(-8.5, 0, -13)
+
+[node name="AccessLandings" type="Node3D" parent="."]
+
+[node name="AccessCeilings" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MaintenanceNorth" type="MeshInstance3D" parent="AccessCeilings"]
+position = Vector3(4.5, 4.25, 2.5)
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="MaintenanceSouth" type="MeshInstance3D" parent="AccessCeilings"]
+position = Vector3(4.5, 4.25, -2.5)
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="ControlNorth" type="MeshInstance3D" parent="AccessCeilings"]
+position = Vector3(-4.5, 4.25, -10)
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="ControlSouth" type="MeshInstance3D" parent="AccessCeilings"]
+position = Vector3(-4.5, 4.25, -16)
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="MaintenanceNorthCollision" type="CollisionShape3D" parent="AccessCeilings"]
+position = Vector3(4.5, 4.25, 2.5)
+shape = SubResource("BoxShape3D_access")
+
+[node name="MaintenanceSouthCollision" type="CollisionShape3D" parent="AccessCeilings"]
+position = Vector3(4.5, 4.25, -2.5)
+shape = SubResource("BoxShape3D_access")
+
+[node name="ControlNorthCollision" type="CollisionShape3D" parent="AccessCeilings"]
+position = Vector3(-4.5, 4.25, -10)
+shape = SubResource("BoxShape3D_access")
+
+[node name="ControlSouthCollision" type="CollisionShape3D" parent="AccessCeilings"]
+position = Vector3(-4.5, 4.25, -16)
+shape = SubResource("BoxShape3D_access")
+
+[node name="MaintenanceEntryNorth" type="StaticBody3D" parent="AccessLandings"]
+position = Vector3(4.5, -0.06, 2.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AccessLandings/MaintenanceEntryNorth"]
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("1_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessLandings/MaintenanceEntryNorth"]
+shape = SubResource("BoxShape3D_access_floor")
+
+[node name="MaintenanceEntrySouth" type="StaticBody3D" parent="AccessLandings"]
+position = Vector3(4.5, -0.06, -2.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AccessLandings/MaintenanceEntrySouth"]
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("1_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessLandings/MaintenanceEntrySouth"]
+shape = SubResource("BoxShape3D_access_floor")
+
+[node name="ControlEntryNorth" type="StaticBody3D" parent="AccessLandings"]
+position = Vector3(-4.5, -0.06, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AccessLandings/ControlEntryNorth"]
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("1_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessLandings/ControlEntryNorth"]
+shape = SubResource("BoxShape3D_access_floor")
+
+[node name="ControlEntrySouth" type="StaticBody3D" parent="AccessLandings"]
+position = Vector3(-4.5, -0.06, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AccessLandings/ControlEntrySouth"]
+mesh = SubResource("BoxMesh_access")
+surface_material_override/0 = ExtResource("1_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessLandings/ControlEntrySouth"]
+shape = SubResource("BoxShape3D_access_floor")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_industrial")
@@ -328,7 +472,7 @@ rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1.35, 1, 1)
 
 [node name="LeftWallPanelD" parent="." instance=ExtResource("6_panel")]
-position = Vector3(-4.08, 2.4, -15)
+position = Vector3(-4.08, 2.4, -13)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1.35, 1, 1)
 
@@ -343,7 +487,7 @@ rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1.35, 1, 1)
 
 [node name="RightWallPanelB" parent="." instance=ExtResource("6_panel")]
-position = Vector3(4.08, 2.4, 3)
+position = Vector3(4.08, 2.4, 0)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1.35, 1, 1)
 

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/wall_section.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
+
+[node name="WallSection" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_script")
+section_size = Vector3(0.18, 4.2, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
