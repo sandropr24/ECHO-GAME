@@ -34,7 +34,8 @@ func _ready() -> void:
 		"res://materials/oxide_paint.tres",
 		"res://materials/hazard_yellow.tres",
 		"res://materials/lamp_diffuser.tres",
-		"res://materials/warning_lens.tres"
+		"res://materials/warning_lens.tres",
+		"res://materials/listener_dark.tres"
 	]:
 		var material := load(path) as Material
 		if material:

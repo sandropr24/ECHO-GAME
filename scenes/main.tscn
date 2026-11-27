@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/industrial_zone.tscn" id="1_zone"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/exit_sensor.tscn" id="6_exit_sensor"]
 [ext_resource type="PackedScene" path="res://scenes/soundscape.tscn" id="7_soundscape"]
 [ext_resource type="Script" path="res://scripts/level_controller.gd" id="8_level_controller"]
+[ext_resource type="Script" path="res://scripts/noise_events.gd" id="9_noise_events"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="10_enemy"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -26,6 +28,9 @@ fog_sky_affect = 0.14
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
+
+[node name="NoiseEvents" type="Node" parent="."]
+script = ExtResource("9_noise_events")
 
 [node name="IndustrialZone" parent="." instance=ExtResource("1_zone")]
 
@@ -48,6 +53,23 @@ position = Vector3(0, 1.4, -17.7)
 position = Vector3(0, 1.4, -21.5)
 
 [node name="Soundscape" parent="." instance=ExtResource("7_soundscape")]
+
+[node name="PatrolRoute" type="Node3D" parent="."]
+
+[node name="PatrolPointA" type="Marker3D" parent="PatrolRoute"]
+position = Vector3(-2.4, 0.05, -24.4)
+
+[node name="PatrolPointB" type="Marker3D" parent="PatrolRoute"]
+position = Vector3(2.4, 0.05, -24.4)
+
+[node name="PatrolPointC" type="Marker3D" parent="PatrolRoute"]
+position = Vector3(2.4, 0.05, -22.2)
+
+[node name="PatrolPointD" type="Marker3D" parent="PatrolRoute"]
+position = Vector3(-2.4, 0.05, -22.2)
+
+[node name="TheListener" parent="." instance=ExtResource("10_enemy")]
+position = Vector3(0, 0.05, -23.2)
 
 [node name="GameFlow" type="Node" parent="."]
 script = ExtResource("8_level_controller")

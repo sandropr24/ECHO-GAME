@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var interaction_prompt: Label = $InteractionPrompt
 @onready var message: Label = $Message
 @onready var victory_overlay: Control = $VictoryOverlay
+@onready var defeat_overlay: Control = $DefeatOverlay
 
 var message_generation := 0
 
@@ -16,7 +17,9 @@ func _ready() -> void:
 	interaction_prompt.visible = false
 	message.visible = false
 	victory_overlay.visible = false
+	defeat_overlay.visible = false
 	$VictoryOverlay/RestartButton.pressed.connect(_restart_game)
+	$DefeatOverlay/RetryButton.pressed.connect(_restart_game)
 
 
 func _process(_delta: float) -> void:
@@ -58,6 +61,11 @@ func show_message(text: String) -> void:
 
 func show_victory() -> void:
 	victory_overlay.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func show_defeat() -> void:
+	defeat_overlay.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 

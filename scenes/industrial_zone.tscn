@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Material" path="res://materials/concrete_grime.tres" id="1_concrete"]
 [ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
@@ -49,6 +49,13 @@ size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(2.6, 3.5, 0.14)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_industrial"]
+vertices = PackedVector3Array(-3.55, 0, 17.55, 3.55, 0, 17.55, 3.55, 0, -6.55, -3.55, 0, -6.55, -3.55, 0, -7.45, 3.55, 0, -7.45, 3.55, 0, -18.55, -3.55, 0, -18.55, -3.55, 0, -19.45, 3.55, 0, -19.45, 3.55, 0, -25.55, -3.55, 0, -25.55)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11)])
+agent_height = 1.8
+agent_radius = 0.2
+agent_max_climb = 0.2
 
 [node name="IndustrialZone" type="Node3D"]
 
@@ -126,6 +133,19 @@ surface_material_override/0 = ExtResource("2_metal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FarEndWall"]
 shape = SubResource("BoxShape3D_end_wall")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_industrial")
+
+[node name="DoorALink" type="NavigationLink3D" parent="."]
+start_position = Vector3(0, 0, -6.5)
+end_position = Vector3(0, 0, -7.5)
+enabled = false
+
+[node name="DoorBLink" type="NavigationLink3D" parent="."]
+start_position = Vector3(0, 0, -18.5)
+end_position = Vector3(0, 0, -19.5)
+enabled = false
 
 [node name="DoorA" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -7)
