@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/fuse_pickup.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
+[ext_resource type="Material" path="res://materials/hazard_yellow.tres" id="3_yellow"]
+[ext_resource type="Material" path="res://materials/lamp_diffuser.tres" id="4_glow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(0.9, 1.2, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(0.64, 0.24, 0.48)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuse"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.52
+radial_segments = 10
+
+[node name="FusePickup" type="Area3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_script")
+prompt_text = "F  RECOGER FUSIBLE"
+
+[node name="PickupCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.58, 0)
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh_base")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="FuseBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("CylinderMesh_fuse")
+surface_material_override/0 = ExtResource("3_yellow")
+
+[node name="TopContact" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.83, 0)
+scale = Vector3(0.6, 0.12, 0.6)
+mesh = SubResource("CylinderMesh_fuse")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="StatusGlow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 0)
+scale = Vector3(0.18, 0.18, 0.18)
+mesh = SubResource("CylinderMesh_fuse")
+surface_material_override/0 = ExtResource("4_glow")

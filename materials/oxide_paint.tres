@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface_wear.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.38, 0.19, 0.09, 1)
+shader_parameter/wear_color = Color(0.12, 0.075, 0.048, 1)
+shader_parameter/pattern_scale = 16.0
+shader_parameter/wear_amount = 0.43
+shader_parameter/metallic_value = 0.34
+shader_parameter/roughness_value = 0.82
+shader_parameter/scratch_amount = 0.16

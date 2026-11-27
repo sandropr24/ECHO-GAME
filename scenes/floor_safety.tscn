@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://materials/hazard_yellow.tres" id="1_yellow"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_stripe"]
+size = Vector3(0.23, 0.014, 0.72)
+
+[node name="FloorSafetyMarking" type="Node3D"]
+
+[node name="StripeA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.78, 0, 0)
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("BoxMesh_stripe")
+surface_material_override/0 = ExtResource("1_yellow")
+
+[node name="StripeB" type="MeshInstance3D" parent="."]
+position = Vector3(-0.39, 0, 0)
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("BoxMesh_stripe")
+surface_material_override/0 = ExtResource("1_yellow")
+
+[node name="StripeC" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("BoxMesh_stripe")
+surface_material_override/0 = ExtResource("1_yellow")
+
+[node name="StripeD" type="MeshInstance3D" parent="."]
+position = Vector3(0.39, 0, 0)
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("BoxMesh_stripe")
+surface_material_override/0 = ExtResource("1_yellow")
+
+[node name="StripeE" type="MeshInstance3D" parent="."]
+position = Vector3(0.78, 0, 0)
+rotation_degrees = Vector3(0, 30, 0)
+mesh = SubResource("BoxMesh_stripe")
+surface_material_override/0 = ExtResource("1_yellow")

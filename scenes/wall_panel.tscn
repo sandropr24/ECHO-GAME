@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/oxide_paint.tres" id="2_oxide"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+size = Vector3(2.8, 2.55, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rail_h"]
+size = Vector3(2.62, 0.045, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rail_v"]
+size = Vector3(0.045, 2.52, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_inset"]
+size = Vector3(0.88, 0.57, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vent"]
+size = Vector3(0.58, 0.025, 0.025)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bolt"]
+radius = 0.045
+height = 0.035
+radial_segments = 8
+rings = 4
+
+[node name="WallPanel" type="Node3D"]
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_panel")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="UpperRib" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 0.09)
+mesh = SubResource("BoxMesh_rail_h")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="LowerRib" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.91, 0.09)
+mesh = SubResource("BoxMesh_rail_h")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="LeftRib" type="MeshInstance3D" parent="."]
+position = Vector3(-1.32, 0, 0.09)
+mesh = SubResource("BoxMesh_rail_v")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="RightRib" type="MeshInstance3D" parent="."]
+position = Vector3(1.32, 0, 0.09)
+mesh = SubResource("BoxMesh_rail_v")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="Inset" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0.072)
+mesh = SubResource("BoxMesh_inset")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="BoltTL" type="MeshInstance3D" parent="."]
+position = Vector3(-1.22, 1.08, 0.105)
+mesh = SubResource("SphereMesh_bolt")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="BoltTR" type="MeshInstance3D" parent="."]
+position = Vector3(1.22, 1.08, 0.105)
+mesh = SubResource("SphereMesh_bolt")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="BoltBL" type="MeshInstance3D" parent="."]
+position = Vector3(-1.22, -1.08, 0.105)
+mesh = SubResource("SphereMesh_bolt")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="BoltBR" type="MeshInstance3D" parent="."]
+position = Vector3(1.22, -1.08, 0.105)
+mesh = SubResource("SphereMesh_bolt")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="VentLineA" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0.15)
+mesh = SubResource("BoxMesh_vent")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="VentLineB" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.18, 0.15)
+mesh = SubResource("BoxMesh_vent")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="VentLineC" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.30, 0.15)
+mesh = SubResource("BoxMesh_vent")
+surface_material_override/0 = ExtResource("2_oxide")

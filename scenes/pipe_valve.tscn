@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/oxide_paint.tres" id="1_oxide"]
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_handwheel"]
+inner_radius = 0.035
+outer_radius = 0.28
+rings = 6
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.32
+radial_segments = 8
+
+[node name="PipeValve" type="Node3D"]
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh_stem")
+surface_material_override/0 = ExtResource("1_oxide")
+
+[node name="Handwheel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("TorusMesh_handwheel")
+surface_material_override/0 = ExtResource("1_oxide")
+
+[node name="Hub" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.4, 0)
+scale = Vector3(0.08, 0.08, 0.08)
+mesh = SubResource("CylinderMesh_stem")
+surface_material_override/0 = ExtResource("2_metal")

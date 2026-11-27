@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/oxide_paint.tres" id="2_oxide"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_grille"]
+size = Vector3(1.35, 0.82, 0.13)
+
+[node name="VentGrille" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_grille")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="SlatA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, 0.085)
+scale = Vector3(0.87, 0.055, 0.16)
+mesh = SubResource("BoxMesh_grille")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="SlatB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.09, 0.085)
+scale = Vector3(0.87, 0.055, 0.16)
+mesh = SubResource("BoxMesh_grille")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="SlatC" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.10, 0.085)
+scale = Vector3(0.87, 0.055, 0.16)
+mesh = SubResource("BoxMesh_grille")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="SlatD" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.29, 0.085)
+scale = Vector3(0.87, 0.055, 0.16)
+mesh = SubResource("BoxMesh_grille")
+surface_material_override/0 = ExtResource("1_metal")

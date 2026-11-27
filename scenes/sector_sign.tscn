@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/lamp_diffuser.tres" id="2_label"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+size = Vector3(1.15, 0.42, 0.08)
+
+[node name="SectorSign" type="Node3D"]
+
+[node name="Backing" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_sign")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="SectorLabel" type="Label3D" parent="."]
+position = Vector3(0, 0, 0.052)
+pixel_size = 0.003
+modulate = Color(0.55, 0.83, 0.88, 1)
+outline_size = 4
+text = "SECTOR 04"
+font_size = 48
+horizontal_alignment = 1

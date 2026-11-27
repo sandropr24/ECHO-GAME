@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/echo_pulse.gd" id="1_echo_script"]
+[ext_resource type="Shader" path="res://shaders/echo_world_pulse.gdshader" id="2_echo_shader"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_echo"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_echo_shell"]
+render_priority = 1
+shader = ExtResource("2_echo_shader")
+
+[node name="EchoPulse" type="Node3D"]
+script = ExtResource("1_echo_script")
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("SphereMesh_echo")
+surface_material_override/0 = SubResource("ShaderMaterial_echo_shell")

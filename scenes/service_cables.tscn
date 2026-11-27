@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_cable"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cable"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 6.0
+radial_segments = 6
+
+[node name="ServiceCables" type="Node3D"]
+
+[node name="CableA" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CylinderMesh_cable")
+surface_material_override/0 = ExtResource("1_cable")
+
+[node name="CableB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CylinderMesh_cable")
+surface_material_override/0 = ExtResource("1_cable")

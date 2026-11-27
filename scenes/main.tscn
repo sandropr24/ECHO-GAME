@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/industrial_zone.tscn" id="1_zone"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/echo_pulse.tscn" id="3_echo"]
+[ext_resource type="PackedScene" path="res://scenes/fuse_pickup.tscn" id="4_fuse"]
+[ext_resource type="PackedScene" path="res://scenes/fuse_panel.tscn" id="5_panel"]
+[ext_resource type="PackedScene" path="res://scenes/exit_sensor.tscn" id="6_exit_sensor"]
+[ext_resource type="PackedScene" path="res://scenes/soundscape.tscn" id="7_soundscape"]
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="8_level_controller"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.006, 0.009, 0.012, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22, 0.29, 0.32, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+tonemap_exposure = 1.05
+fog_enabled = true
+fog_light_color = Color(0.035, 0.055, 0.060, 1)
+fog_density = 0.011
+fog_sky_affect = 0.14
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="IndustrialZone" parent="." instance=ExtResource("1_zone")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 15)
+
+[node name="EchoPulse" parent="." instance=ExtResource("3_echo")]
+
+[node name="FusePickup" parent="." instance=ExtResource("4_fuse")]
+position = Vector3(-1.15, 0.0, 11.5)
+
+[node name="FusePanel" parent="." instance=ExtResource("5_panel")]
+position = Vector3(-3.72, 1.8, 8.0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ExitApproach" parent="." instance=ExtResource("6_exit_sensor")]
+position = Vector3(0, 1.4, -17.7)
+
+[node name="VictoryZone" parent="." instance=ExtResource("6_exit_sensor")]
+position = Vector3(0, 1.4, -21.5)
+
+[node name="Soundscape" parent="." instance=ExtResource("7_soundscape")]
+
+[node name="GameFlow" type="Node" parent="."]
+script = ExtResource("8_level_controller")

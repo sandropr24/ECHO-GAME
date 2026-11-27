@@ -1,0 +1,66 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/oxide_paint.tres" id="2_oxide"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pipe"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 14.0
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_collar"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.14
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_support"]
+size = Vector3(0.13, 0.7, 0.14)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_elbow"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.42
+radial_segments = 8
+
+[node name="PipeRun" type="Node3D"]
+
+[node name="MainPipe" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CylinderMesh_pipe")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="CouplingA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -6.82)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CylinderMesh_collar")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="CouplingB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 6.82)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CylinderMesh_collar")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="SupportA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, -5.5)
+mesh = SubResource("BoxMesh_support")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="SupportB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, 5.5)
+mesh = SubResource("BoxMesh_support")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="ElbowA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, -6.76)
+rotation_degrees = Vector3(48, 0, 0)
+mesh = SubResource("CylinderMesh_elbow")
+surface_material_override/0 = ExtResource("2_oxide")
+
+[node name="ElbowB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 6.76)
+rotation_degrees = Vector3(-48, 0, 0)
+mesh = SubResource("CylinderMesh_elbow")
+surface_material_override/0 = ExtResource("2_oxide")

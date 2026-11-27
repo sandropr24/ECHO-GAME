@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/hazard_yellow.tres" id="2_yellow"]
+[ext_resource type="Material" path="res://materials/emergency_red.tres" id="3_red"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+size = Vector3(0.92, 1.18, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_detail"]
+size = Vector3(0.13, 0.055, 0.035)
+
+[node name="ElectricalBox" type="Node3D"]
+
+[node name="Enclosure" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_box")
+surface_material_override/0 = ExtResource("1_metal")
+
+[node name="WarningPlate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 0.173)
+scale = Vector3(2.5, 1.0, 1.0)
+mesh = SubResource("BoxMesh_detail")
+surface_material_override/0 = ExtResource("2_yellow")
+
+[node name="StatusRed" type="MeshInstance3D" parent="."]
+position = Vector3(-0.22, 0.12, 0.18)
+mesh = SubResource("BoxMesh_detail")
+surface_material_override/0 = ExtResource("3_red")
+
+[node name="StatusAmber" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.12, 0.18)
+mesh = SubResource("BoxMesh_detail")
+surface_material_override/0 = ExtResource("2_yellow")
+
+[node name="StatusGreen" type="MeshInstance3D" parent="."]
+position = Vector3(0.22, 0.12, 0.18)
+mesh = SubResource("BoxMesh_detail")
+surface_material_override/0 = ExtResource("1_metal")

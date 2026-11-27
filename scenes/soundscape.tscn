@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soundscape.gd" id="1_soundscape"]
+
+[node name="Soundscape" type="Node"]
+process_mode = 3
+script = ExtResource("1_soundscape")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
+autoplay = false
+
+[node name="OneShot" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+autoplay = false

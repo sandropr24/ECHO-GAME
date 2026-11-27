@@ -1,0 +1,426 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Material" path="res://materials/concrete_grime.tres" id="1_concrete"]
+[ext_resource type="Material" path="res://materials/metal_worn.tres" id="2_metal"]
+[ext_resource type="Material" path="res://materials/oxide_paint.tres" id="3_rust"]
+[ext_resource type="Material" path="res://materials/emergency_red.tres" id="4_red"]
+[ext_resource type="Material" path="res://materials/hazard_yellow.tres" id="5_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/wall_panel.tscn" id="6_panel"]
+[ext_resource type="PackedScene" path="res://scenes/pipe_run.tscn" id="7_pipe"]
+[ext_resource type="PackedScene" path="res://scenes/pipe_valve.tscn" id="8_valve"]
+[ext_resource type="PackedScene" path="res://scenes/industrial_luminaire.tscn" id="9_luminaire"]
+[ext_resource type="PackedScene" path="res://scenes/warning_luminaire.tscn" id="10_warning_luminaire"]
+[ext_resource type="PackedScene" path="res://scenes/industrial_door_detail.tscn" id="11_door_detail"]
+[ext_resource type="PackedScene" path="res://scenes/vent_grille.tscn" id="12_vent"]
+[ext_resource type="PackedScene" path="res://scenes/electrical_box.tscn" id="13_electrical_box"]
+[ext_resource type="PackedScene" path="res://scenes/service_cables.tscn" id="14_cables"]
+[ext_resource type="PackedScene" path="res://scenes/floor_safety.tscn" id="15_safety"]
+[ext_resource type="PackedScene" path="res://scenes/sector_sign.tscn" id="16_sign"]
+[ext_resource type="Script" path="res://scripts/industrial_door.gd" id="17_door_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(8, 0.12, 44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(8.4, 0.16, 44.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(0.18, 4.2, 44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(0.18, 4.24, 44.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_end_wall"]
+size = Vector3(8.42, 4.32, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_end_wall"]
+size = Vector3(8.42, 4.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(8, 0.15, 44)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pipe"]
+top_radius = 0.14
+bottom_radius = 0.14
+height = 8.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_small"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.6, 3.5, 0.14)
+
+[node name="IndustrialZone" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("1_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.09, 2.1, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09, 2.1, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("BoxMesh_ceiling")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="SpawnEndWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.13, 18.02)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnEndWall"]
+mesh = SubResource("BoxMesh_end_wall")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnEndWall"]
+shape = SubResource("BoxShape3D_end_wall")
+
+[node name="Cladding" type="MeshInstance3D" parent="SpawnEndWall"]
+position = Vector3(0, 0, -0.14)
+scale = Vector3(5.2, 2.5, 0.08)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="SpawnEndWall"]
+position = Vector3(-3.85, 0, -0.15)
+scale = Vector3(0.12, 4.0, 0.1)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="FrameRight" type="MeshInstance3D" parent="SpawnEndWall"]
+position = Vector3(3.85, 0, -0.15)
+scale = Vector3(0.12, 4.0, 0.1)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="FarEndWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.13, -26.02)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FarEndWall"]
+mesh = SubResource("BoxMesh_end_wall")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FarEndWall"]
+shape = SubResource("BoxShape3D_end_wall")
+
+[node name="DoorA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -7)
+script = ExtResource("17_door_script")
+
+[node name="Details" parent="DoorA" instance=ExtResource("11_door_detail")]
+
+[node name="DoorMesh" type="MeshInstance3D" parent="DoorA"]
+transform = Transform3D(7.8, 0, 0, 0, 3.5, 0, 0, 0, 0.14, 0, 0, 0)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="DoorPanel" type="MeshInstance3D" parent="DoorA"]
+transform = Transform3D(0.18, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 0.8, 0.35, 0.1)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("4_red")
+
+[node name="DoorCollision" type="CollisionShape3D" parent="DoorA"]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="DoorB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -19)
+script = ExtResource("17_door_script")
+
+[node name="Details" parent="DoorB" instance=ExtResource("11_door_detail")]
+
+[node name="DoorMesh" type="MeshInstance3D" parent="DoorB"]
+transform = Transform3D(7.8, 0, 0, 0, 3.5, 0, 0, 0, 0.16, 0, 0, 0)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="DoorCollision" type="CollisionShape3D" parent="DoorB"]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="LuminaireA" parent="." instance=ExtResource("9_luminaire")]
+position = Vector3(-2.8, 4.0, 7)
+
+[node name="LuminaireB" parent="." instance=ExtResource("9_luminaire")]
+position = Vector3(2.8, 4.0, -3)
+
+[node name="LuminaireC" parent="." instance=ExtResource("9_luminaire")]
+position = Vector3(-2.4, 4.0, -13)
+
+[node name="LuminaireD" parent="." instance=ExtResource("9_luminaire")]
+position = Vector3(2.6, 4.0, 16)
+
+[node name="EmergencyA" parent="." instance=ExtResource("10_warning_luminaire")]
+position = Vector3(3.55, 4.0, -18)
+
+[node name="EmergencyB" parent="." instance=ExtResource("10_warning_luminaire")]
+position = Vector3(-3.55, 4.0, 1)
+
+[node name="WarningStripA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.12, 0, 0, 0, 0.06, 0, 0, 0, 4.0, -3.85, 3.35, -12)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("4_red")
+
+[node name="WarningStripB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.12, 0, 0, 0, 0.06, 0, 0, 0, 4.0, 3.85, 3.35, -12)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("4_red")
+
+[node name="CeilingBeamA" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.0, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0, 3.96, 0)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="CeilingBeamB" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.0, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0, 3.96, -12)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorGrate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 0.025, 0, 0, 0, 3.0, 0, 0.035, -13)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("2_metal")
+
+[node name="GrateBarA" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.025, 0, 0, 0, 1.0, 0, 0, 0, 0.95, -0.32, 0.8, 0)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="GrateBarB" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.025, 0, 0, 0, 1.0, 0, 0, 0, 0.95, 0.32, 0.8, 0)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="GrateCrossbarA" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.95, 0, 0, 0, 1.0, 0, 0, 0, 0.035, -0.75, 0.8, -0.35)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="GrateCrossbarB" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.95, 0, 0, 0, 1.0, 0, 0, 0, 0.035, -0.75, 0.8, 0.35)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="GrateCrossbarC" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.95, 0, 0, 0, 1.0, 0, 0, 0, 0.035, 0.75, 0.8, -0.35)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="GrateCrossbarD" type="MeshInstance3D" parent="FloorGrate"]
+transform = Transform3D(0.95, 0, 0, 0, 1.0, 0, 0, 0, 0.035, 0.75, 0.8, 0.35)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorMarkingLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-3.55, 0.009, -4)
+scale = Vector3(0.065, 0.012, 42)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("5_yellow")
+
+[node name="FloorMarkingRight" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 0.009, -4)
+scale = Vector3(0.065, 0.012, 42)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("5_yellow")
+
+[node name="FloorJointA" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, 10)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorJointB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, 4)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorJointC" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, -2)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorJointD" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, -8)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorJointE" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, -14)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="FloorJointF" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.008, -20)
+scale = Vector3(7.8, 0.012, 0.025)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="SafetyMarkA" parent="." instance=ExtResource("15_safety")]
+position = Vector3(0, 0.012, 11)
+
+[node name="SafetyMarkB" parent="." instance=ExtResource("15_safety")]
+position = Vector3(0, 0.012, -7)
+
+[node name="SafetyMarkC" parent="." instance=ExtResource("15_safety")]
+position = Vector3(0, 0.012, -19)
+
+[node name="LeftWallPanelA" parent="." instance=ExtResource("6_panel")]
+position = Vector3(-4.08, 2.4, 12)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="LeftWallPanelB" parent="." instance=ExtResource("6_panel")]
+position = Vector3(-4.08, 2.4, 3)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="LeftWallPanelC" parent="." instance=ExtResource("6_panel")]
+position = Vector3(-4.08, 2.4, -6)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="LeftWallPanelD" parent="." instance=ExtResource("6_panel")]
+position = Vector3(-4.08, 2.4, -15)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="LeftWallPanelE" parent="." instance=ExtResource("6_panel")]
+position = Vector3(-4.08, 2.4, -24)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="RightWallPanelA" parent="." instance=ExtResource("6_panel")]
+position = Vector3(4.08, 2.4, 12)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="RightWallPanelB" parent="." instance=ExtResource("6_panel")]
+position = Vector3(4.08, 2.4, 3)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="RightWallPanelC" parent="." instance=ExtResource("6_panel")]
+position = Vector3(4.08, 2.4, -6)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="RightWallPanelD" parent="." instance=ExtResource("6_panel")]
+position = Vector3(4.08, 2.4, -15)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="RightWallPanelE" parent="." instance=ExtResource("6_panel")]
+position = Vector3(4.08, 2.4, -24)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.35, 1, 1)
+
+[node name="PipeLeftA" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(-3.32, 3.48, 10)
+
+[node name="PipeLeftB" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(-3.32, 3.48, -5)
+
+[node name="PipeLeftC" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(-3.32, 3.48, -20)
+
+[node name="PipeRightA" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(3.32, 3.48, 10)
+
+[node name="PipeRightB" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(3.32, 3.48, -5)
+
+[node name="PipeRightC" parent="." instance=ExtResource("7_pipe")]
+position = Vector3(3.32, 3.48, -20)
+
+[node name="ValveLeft" parent="." instance=ExtResource("8_valve")]
+position = Vector3(-3.32, 3.32, 5)
+
+[node name="ValveRight" parent="." instance=ExtResource("8_valve")]
+position = Vector3(3.32, 3.32, -10)
+
+[node name="VentLeft" parent="." instance=ExtResource("12_vent")]
+position = Vector3(-3.94, 2.55, 7)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="VentRight" parent="." instance=ExtResource("12_vent")]
+position = Vector3(3.94, 2.55, -10)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="VentLeftUpper" parent="." instance=ExtResource("12_vent")]
+position = Vector3(-3.94, 2.7, -18)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="ElectricalBoxA" parent="." instance=ExtResource("13_electrical_box")]
+position = Vector3(-3.92, 1.65, 8)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ElectricalBoxB" parent="." instance=ExtResource("13_electrical_box")]
+position = Vector3(3.92, 1.8, -13)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="CablesLeftA" parent="." instance=ExtResource("14_cables")]
+position = Vector3(-3.95, 3.72, 10)
+
+[node name="CablesLeftB" parent="." instance=ExtResource("14_cables")]
+position = Vector3(-3.95, 3.72, -7)
+
+[node name="CablesLeftC" parent="." instance=ExtResource("14_cables")]
+position = Vector3(-3.95, 3.72, -22)
+
+[node name="CablesRightA" parent="." instance=ExtResource("14_cables")]
+position = Vector3(3.95, 3.72, 3)
+
+[node name="CablesRightB" parent="." instance=ExtResource("14_cables")]
+position = Vector3(3.95, 3.72, -14)
+
+[node name="SectorSignA" parent="." instance=ExtResource("16_sign")]
+position = Vector3(-3.91, 3.42, 4)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="SectorSignB" parent="." instance=ExtResource("16_sign")]
+position = Vector3(3.91, 3.42, -17)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="CeilingBeamC" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.0, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0, 3.96, 8)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="CeilingBeamD" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.0, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0, 3.96, -4)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
+
+[node name="CeilingBeamE" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.0, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0, 3.96, -20)
+mesh = SubResource("BoxMesh_small")
+surface_material_override/0 = ExtResource("3_rust")
